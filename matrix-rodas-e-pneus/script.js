@@ -6,6 +6,7 @@
 // Catálogo local dos serviços. Cada chave alimenta o modal e o link do WhatsApp.
 const serviceCatalog = {
   suspensao: {
+    quoteService: "Suspensão Automotiva (Amortecedores/Buchas)",
     title: "Suspensão Automotiva Completa",
     badge: "Segurança & Conforto",
     image: "assets/suspensao.jpg",
@@ -19,6 +20,7 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi os detalhes de SUSPENSÃO no site da Matrix e gostaria de um orçamento para o meu veículo."
   },
   freios: {
+    quoteService: "Sistema de Freios (Discos/Pastilhas)",
     title: "Sistema de Freios (Discos & Pastilhas)",
     badge: "Segurança Crítica",
     image: "assets/freios.jpg",
@@ -32,6 +34,7 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi os detalhes de FREIOS no site da Matrix e gostaria de um orçamento para o meu veículo."
   },
   alinhamento: {
+    quoteService: "Alinhamento Manual Óptico",
     title: "Alinhamento Manual Óptico",
     badge: "Ajuste Manual Óptico",
     image: "assets/alinhamento.jpg",
@@ -45,6 +48,7 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi o serviço de ALINHAMENTO MANUAL ÓPTICO no site da Matrix e gostaria de agendar para meu carro."
   },
   balanceamento: {
+    quoteService: "Balanceamento de Rodas",
     title: "Balanceamento Dinâmico de Rodas",
     badge: "Zero Trepidação",
     image: "assets/balanceamento.jpg",
@@ -58,6 +62,7 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi o serviço de BALANCEAMENTO no site da Matrix e gostaria de agendar para meu carro."
   },
   motor: {
+    quoteService: "Motor Flex & Gasolina (Revisão/Injeção/Correia)",
     title: "Mecânica de Motor Flex e Gasolina",
     badge: "Diagnóstico & Potência",
     image: "assets/motor.jpg",
@@ -72,6 +77,7 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi a revisão de MOTOR FLEX E GASOLINA no site da Matrix e gostaria de um diagnóstico."
   },
   rodas: {
+    quoteService: "Reforma & Diamantação de Rodas",
     title: "Reforma & Diamantação CNC de Rodas",
     badge: "Especialidade Matrix",
     image: "assets/rodas.jpg",
@@ -112,8 +118,8 @@ function openPhotoModal(serviceKey) {
     list.appendChild(li);
   });
 
-  const whatsappUrl = `https://wa.me/5562992985857?text=${encodeURIComponent(service.whatsappText)}`;
-  whatsBtn.href = whatsappUrl;
+  whatsBtn.href = '#orcamento';
+  whatsBtn.dataset.quoteService = service.quoteService;
 
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -137,23 +143,40 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === modal) {
         closePhotoModal();
       }
-
-      document.querySelectorAll('[data-service]').forEach(element => {
-        element.addEventListener('click', (e) => {
-          if (element.tagName === 'A') e.preventDefault();
-          openPhotoModal(element.dataset.service);
-        });
-      });
-
-      document.querySelectorAll('.btn-card-whatsapp').forEach(link => {
-        link.addEventListener('click', (e) => e.stopPropagation());
-      });
-
-      const modalCloseButton = document.getElementById('modalCloseButton');
-      if (modalCloseButton) {
-        modalCloseButton.addEventListener('click', closePhotoModal);
-      }
     });
+  }
+
+  document.querySelectorAll('[data-service]').forEach(element => {
+    element.addEventListener('click', (e) => {
+      if (element.tagName === 'A') e.preventDefault();
+      openPhotoModal(element.dataset.service);
+    });
+  });
+
+  document.querySelectorAll('.btn-card-whatsapp').forEach(link => {
+    link.addEventListener('click', (e) => e.stopPropagation());
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-quote-service]');
+    if (!link) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    const serviceSelect = document.getElementById('serviceSelect');
+    const quoteSection = document.getElementById('orcamento');
+    const carModelInput = document.getElementById('carModel');
+    if (!serviceSelect || !quoteSection || !carModelInput) return;
+
+    closePhotoModal();
+    serviceSelect.value = link.dataset.quoteService;
+    quoteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => carModelInput.focus({ preventScroll: true }), 450);
+  }, true);
+
+  const modalCloseButton = document.getElementById('modalCloseButton');
+  if (modalCloseButton) {
+    modalCloseButton.addEventListener('click', closePhotoModal);
   }
 
   // Fechar no teclado ESC
@@ -208,6 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Formulário: valida campos, monta texto, codifica URL e abre WhatsApp.
   const quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
+    const desiredDateInput = document.getElementById('desiredDate');
+    if (desiredDateInput) {
+      const today = new Date();
+      const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      desiredDateInput.min = localToday;
+    }
+
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -215,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const serviceSelect = document.getElementById('serviceSelect');
       const fuelType = document.getElementById('fuelType');
       const urgency = document.getElementById('urgency');
+      const desiredDateInput = document.getElementById('desiredDate');
       const additionalNotesInput = document.getElementById('additionalNotes');
       const carModel = carModelInput.value.trim().replace(/\s+/g, ' ');
       const additionalNotes = additionalNotesInput.value.trim().replace(/\s+/g, ' ');
@@ -267,6 +298,16 @@ document.addEventListener('DOMContentLoaded', () => {
         showError(urgency, 'Selecione um prazo válido.');
         return;
       }
+      if (!desiredDateInput.value) {
+        showError(desiredDateInput, 'Selecione a data desejada.');
+        return;
+      }
+      const today = new Date();
+      const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      if (desiredDateInput.value < localToday) {
+        showError(desiredDateInput, 'Selecione uma data igual ou posterior a hoje.');
+        return;
+      }
       if (additionalNotes.length > 500 || /[<>]/.test(additionalNotes) || /[\u0000-\u001F\u007F]/.test(additionalNotes)) {
         showError(additionalNotesInput, 'Use até 500 caracteres nas observações, sem < ou >.');
         return;
@@ -275,11 +316,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const whatsappNumber = '5562992985857';
 
       let msg = `*Olá, equipe Matrix Rodas e Pneus!*\n`;
-      msg += `Gostaria de solicitar um orçamento pelo site:\n\n`;
+      msg += `Gostaria de solicitar um agendamento pelo site:\n\n`;
       msg += `*Veículo:* ${carModel}\n`;
       msg += `*Procedimento:* ${serviceSelect.value}\n`;
       msg += `*Motor/Combustível:* ${fuelType.value}\n`;
       msg += `*Prazo Desejado:* ${urgency.value}\n`;
+      msg += `*Data Desejada:* ${desiredDateInput.value.split('-').reverse().join('/')}\n`;
 
       if (additionalNotes) {
         msg += `*Observações:* ${additionalNotes}\n`;
