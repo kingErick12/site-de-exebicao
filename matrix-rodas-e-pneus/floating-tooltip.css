@@ -1,0 +1,13 @@
+.floating-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
+}
+
+.floating-wa-btn:hover .floating-tooltip,
+.floating-wa-btn:focus-visible .floating-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
