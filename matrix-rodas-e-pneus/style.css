@@ -111,6 +111,7 @@ ul {
 }
 
 /* ----------------- Top Bar ----------------- */
+/* Faixa superior: endereço, horário, redes sociais e contato rápido. */
 .top-bar {
   background: #04060a;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -165,6 +166,7 @@ ul {
 }
 
 /* ----------------- Header & Navigation ----------------- */
+/* Header sticky: logo, menu desktop, menu mobile e botão de tema. */
 .header {
   position: sticky;
   top: 0;
@@ -326,6 +328,7 @@ ul {
 }
 
 /* ----------------- Hero Section ----------------- */
+/* Primeira dobra: fotografia, título, texto, CTAs e benefícios. */
 .hero-section {
   position: relative;
   min-height: 85vh;
@@ -483,6 +486,7 @@ ul {
 }
 
 /* ----------------- Promo Ticker ----------------- */
+/* Faixa de confiança: quatro mensagens rápidas com ícones. */
 .promo-ticker {
   background: #030508;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -550,6 +554,7 @@ ul {
 }
 
 /* ----------------- Vitrine de Serviços (Estilo Elementor Grupo Brasileiro) ----------------- */
+/* Cards de serviços: foto, descrição, preço, benefícios e WhatsApp. */
 .services-showcase {
   background: var(--bg-body);
 }
@@ -752,6 +757,7 @@ ul {
 }
 
 /* ----------------- Tríade de Confiança (Estilo Grupo Brasileiro) ----------------- */
+/* Pilares: transparência, honestidade e capacitação técnica. */
 .trust-pillars {
   background: #0a0e16;
   border-top: 1px solid var(--border-color);
@@ -833,6 +839,7 @@ ul {
 }
 
 /* ----------------- Simulador de Orçamento ----------------- */
+/* Área de orçamento: texto explicativo, checklist e formulário. */
 .quote-section {
   background: radial-gradient(circle at 15% 50%, rgba(230, 0, 0, 0.15) 0%, transparent 60%),
               linear-gradient(180deg, #0d121c 0%, #080b11 100%);
@@ -1011,6 +1018,7 @@ select option {
 }
 
 /* ----------------- Depoimentos ----------------- */
+/* Avaliações: selo Google, estrelas e cards de clientes. */
 .reviews-section {
   background: #080b11;
 }
@@ -1088,6 +1096,7 @@ select option {
 }
 
 /* ----------------- Localização e Contato ----------------- */
+/* Endereço, telefone, horário, rotas e mapa incorporado. */
 .location-section {
   background: #06080d;
 }
@@ -1188,6 +1197,7 @@ select option {
 }
 
 /* ----------------- Rodapé Dark ----------------- */
+/* Rodapé: identidade, redes sociais, serviços e contato. */
 .footer-dark {
   background: #030508;
   border-top: 2px solid rgba(230, 0, 0, 0.25);
@@ -1281,6 +1291,7 @@ select option {
 }
 
 /* ----------------- Modal Lightbox de Foto do Serviço ----------------- */
+/* Modal: foto, título, descrição, lista e botão WhatsApp. */
 .photo-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1422,11 +1433,11 @@ select option {
 }
 
 .includes-list li::before {
-  content: '\\f00c';
-  font-family: 'Font Awesome 6 Free';
-  font-weight: 900;
+  content: '✓';
+  font-family: Arial, sans-serif;
+  font-weight: 700;
   color: var(--red-primary);
-  font-weight: bold;
+  flex-shrink: 0;
 }
 
 .btn-modal-whatsapp {
@@ -1445,6 +1456,7 @@ select option {
 }
 
 /* ----------------- Floating WhatsApp Button ----------------- */
+/* Botão fixo: atalho permanente para conversa no WhatsApp. */
 .floating-wa-btn {
   position: fixed;
   bottom: 25px;
@@ -1494,6 +1506,7 @@ select option {
 }
 
 /* ----------------- Responsividade ----------------- */
+/* Breakpoints: reorganiza grids, fontes e menus em telas menores. */
 @media (max-width: 992px) {
   .quote-card-wrapper,
   .location-card-grid {
@@ -2449,9 +2462,9 @@ h1,h2,h3,h4,.hero-heading,.brand-wordmark-main,.brand-title { font-family:'Plus 
 .offer-badge { background:#172638 !important; color:#fff !important; border-radius:0 0 4px 0 !important; box-shadow:none !important; }
 .offer-price-box { background:#f7f8fa !important; border:1px solid #e0e4e9 !important; border-radius:4px !important; }
 .offer-features { color:#485564 !important; }
-.pillars-grid { display:grid !important; grid-template-columns:1.2fr 1fr 1fr !important; gap:18px !important; align-items:start; }
+.pillars-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:18px !important; align-items:start; }
 .pillar-card { background:#fff !important; color:#202a35 !important; border:1px solid #e0e4e9 !important; border-radius:6px !important; box-shadow:none !important; }
-.pillar-card:first-child { margin-top:28px; }
+.pillar-card:first-child { margin-top:0; }
 .pillar-card:hover { transform:none !important; border-color:#aeb8c4 !important; box-shadow:none !important; }
 .pillar-icon { background:#172638 !important; box-shadow:none !important; }
 .pillar-title { color:#172638 !important; }
@@ -2461,9 +2474,9 @@ h1,h2,h3,h4,.hero-heading,.brand-wordmark-main,.brand-title { font-family:'Plus 
 .quote-form-container { flex:.9; background:#fff !important; border:1px solid #dfe3e8 !important; border-radius:6px !important; box-shadow:none !important; }
 .quote-form-container::before { display:none !important; }
 .check-item { background:transparent !important; border:0 !important; border-bottom:1px solid #e1e5ea !important; border-radius:0 !important; padding:14px 0 !important; }
-.reviews-grid { display:grid !important; grid-template-columns:1.15fr 1fr 1fr !important; gap:16px !important; align-items:start; }
+.reviews-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:16px !important; align-items:stretch; }
 .review-box { background:#fff !important; border:1px solid #e0e4e9 !important; border-radius:6px !important; box-shadow:none !important; }
-.review-box:first-child { margin-top:28px; }
+.review-box:first-child { margin-top:0; }
 .review-quote { color:#475362 !important; line-height:1.8; }
 .google-badge-pill { background:#fff !important; border:1px solid #e0e4e9 !important; border-radius:5px !important; box-shadow:none !important; }
 input,select,textarea { border-radius:5px !important; border:1px solid #cbd2da !important; transition:border-color .18s ease,box-shadow .18s ease !important; }
@@ -2657,7 +2670,7 @@ section#inicio.hero-section .hero-highlights-strip .strip-item i {
   color:#ef444b !important;
   -webkit-text-fill-color:#ef444b !important;
 }
-.promo-ticker,.promo-ticker .ticker-flex,.promo-ticker .ticker-flex span {
+.promo-ticker,.promo-ticker .ticker-flex {
   background:#e9edf2 !important;
   color:#263445 !important;
   -webkit-text-fill-color:#263445 !important;
@@ -2707,6 +2720,19 @@ body { color:var(--matrix-ink); background:#fff; }
 }
 .hero-section .hero-heading { max-width:800px; font-size:clamp(2.6rem,5vw,4.7rem) !important; line-height:1.04 !important; letter-spacing:-.045em !important; font-weight:800 !important; }
 .hero-section .text-red-highlight { color:#e8a1a6 !important; -webkit-text-fill-color:#e8a1a6 !important; }
+.hero-section .hero-highlight-main,
+.hero-section .hero-highlight-sub {
+  display:block;
+}
+.hero-section .hero-highlight-main {
+  margin-top:.04em;
+}
+.hero-section .hero-highlight-sub {
+  font-size:.72em;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  margin-top:.16em;
+}
 .hero-section .hero-subheading { max-width:680px; color:#eef1f4 !important; -webkit-text-fill-color:#eef1f4 !important; line-height:1.75 !important; }
 .hero-section .hero-cta-group { display:flex !important; flex-wrap:wrap; gap:12px !important; }
 .hero-section .btn-hero-whatsapp { background:var(--matrix-burgundy) !important; border:1px solid var(--matrix-burgundy) !important; border-radius:5px !important; box-shadow:none !important; }
@@ -2773,6 +2799,20 @@ body { color:var(--matrix-ink); background:#fff; }
   opacity:1 !important;
 }
 .promo-ticker .ticker-flex > span i { color:#a13a42 !important; -webkit-text-fill-color:#a13a42 !important; font-size:.85rem !important; }
+.promo-ticker .ticker-flex > span {
+  background:transparent !important;
+}
+.promo-ticker .ticker-flex > span .ticker-text {
+  color:#343a40 !important;
+  -webkit-text-fill-color:#343a40 !important;
+  background:transparent !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+body.dark-mode .promo-ticker .ticker-flex > span .ticker-text {
+  color:#e0e6ee !important;
+  -webkit-text-fill-color:#e0e6ee !important;
+}
 
 /* Services use the same content width and editorial hierarchy */
 .services-showcase { background:#fff !important; }
@@ -3004,6 +3044,7 @@ a:focus-visible,button:focus-visible { outline:3px solid rgba(159,38,48,.45) !im
 }
 
 /* Tema escuro: contraste reforçado para textos, cartões e preços */
+/* body.dark-mode: altera fundo, texto, bordas e campos no tema escuro. */
 body.dark-mode { background:#111418 !important; color:#e8edf3 !important; }
 body.dark-mode .header,
 body.dark-mode .services-showcase,
@@ -3055,7 +3096,7 @@ body.dark-mode .services-showcase .offer-price-box .price-value,
 body.dark-mode .services-showcase .offer-price-box .price-value .moeda {
   color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;
 }
-body.dark-mode .promo-ticker { background:#20252d !important; border-color:#353d48 !important; }
+body.dark-mode .promo-ticker { background:#7a2d32 !important; border-color:#7a2d32 !important; }
 body.dark-mode .promo-ticker .ticker-flex > span { color:#e0e6ee !important; -webkit-text-fill-color:#e0e6ee !important; }
 body.dark-mode .theme-toggle { background:#242a33 !important; color:#f2f5f9 !important; border-color:#48515e !important; }
 body.dark-mode .theme-toggle:hover { background:#303844 !important; }
@@ -3099,4 +3140,218 @@ body.dark-mode .trust-pillars .pillar-title {
 body.dark-mode .trust-pillars .pillar-text {
   color:#cbd3de !important;
   -webkit-text-fill-color:#cbd3de !important;
+}
+
+/* Painel de contato: contraste em modo claro e escuro */
+body:not(.dark-mode) .contact-info-panel {
+  background:#ffffff !important;
+  border-color:#dbe2ea !important;
+  color:#344151 !important;
+}
+body:not(.dark-mode) .panel-heading,
+body:not(.dark-mode) .panel-item strong {
+  color:#172638 !important;
+  -webkit-text-fill-color:#172638 !important;
+}
+body:not(.dark-mode) .panel-item p,
+body:not(.dark-mode) .panel-item a {
+  color:#4c5967 !important;
+  -webkit-text-fill-color:#4c5967 !important;
+}
+body.dark-mode .contact-info-panel {
+  background:#20252d !important;
+  border-color:#353d48 !important;
+  color:#e8edf3 !important;
+}
+body.dark-mode .panel-heading,
+body.dark-mode .panel-item strong {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+body.dark-mode .panel-item p,
+body.dark-mode .panel-item a {
+  color:#c4ccd6 !important;
+  -webkit-text-fill-color:#c4ccd6 !important;
+}
+
+/* Avaliações: grade uniforme, texto legível e autor sempre visível */
+.review-section-title {
+  margin-bottom:24px !important;
+}
+.google-badge-pill {
+  margin-top:20px !important;
+}
+.review-section-title {
+  text-transform:none !important;
+  letter-spacing:-.025em !important;
+  text-wrap:balance;
+}
+.review-box {
+  min-height:320px;
+  height:100%;
+}
+.review-quote {
+  color:#4c5967 !important;
+  -webkit-text-fill-color:#4c5967 !important;
+  line-height:1.7 !important;
+  font-size:.94rem !important;
+}
+.review-user {
+  margin-top:auto;
+}
+.review-user strong {
+  color:#172638 !important;
+  -webkit-text-fill-color:#172638 !important;
+  font-size:.92rem !important;
+  line-height:1.35 !important;
+}
+.review-user span {
+  color:#596779 !important;
+  -webkit-text-fill-color:#596779 !important;
+  font-size:.78rem !important;
+  line-height:1.4 !important;
+}
+body.dark-mode .review-quote {
+  color:#c4ccd6 !important;
+  -webkit-text-fill-color:#c4ccd6 !important;
+}
+body.dark-mode .review-box {
+  background:#20252d !important;
+  border-color:#353d48 !important;
+  color:#e8edf3 !important;
+}
+body.dark-mode .review-user strong {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+body.dark-mode .review-user span {
+  color:#b9c2cd !important;
+  -webkit-text-fill-color:#b9c2cd !important;
+}
+
+/* Selo do Google: contraste ao alternar o tema */
+body:not(.dark-mode) .google-badge-pill {
+  color:#344151 !important;
+  -webkit-text-fill-color:#344151 !important;
+}
+body:not(.dark-mode) .google-badge-pill strong {
+  color:#172638 !important;
+  -webkit-text-fill-color:#172638 !important;
+}
+body.dark-mode .google-badge-pill {
+  background:#20252d !important;
+  border-color:#48515e !important;
+  color:#f4f6f9 !important;
+  -webkit-text-fill-color:#f4f6f9 !important;
+}
+body.dark-mode .google-badge-pill span,
+body.dark-mode .google-badge-pill strong {
+  color:#f4f6f9 !important;
+  -webkit-text-fill-color:#f4f6f9 !important;
+}
+.google-badge-pill .stars-gold i {
+  color:#ffb703 !important;
+  -webkit-text-fill-color:#ffb703 !important;
+}
+
+/* Checklist e contato direto: contraste no modo escuro */
+body.dark-mode .check-item {
+  color:#c4ccd6 !important;
+  -webkit-text-fill-color:#c4ccd6 !important;
+}
+body.dark-mode .check-item strong {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+body.dark-mode .quote-phone-direct {
+  color:#c4ccd6 !important;
+  -webkit-text-fill-color:#c4ccd6 !important;
+}
+body.dark-mode .quote-phone-direct a {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+body:not(.dark-mode) .check-item {
+  color:#4c5967 !important;
+  -webkit-text-fill-color:#4c5967 !important;
+}
+body:not(.dark-mode) .check-item strong {
+  color:#172638 !important;
+  -webkit-text-fill-color:#172638 !important;
+}
+body:not(.dark-mode) .quote-phone-direct {
+  color:#4c5967 !important;
+  -webkit-text-fill-color:#4c5967 !important;
+}
+body:not(.dark-mode) .quote-phone-direct a {
+  color:#172638 !important;
+  -webkit-text-fill-color:#172638 !important;
+}
+
+/* Contraste definitivo da faixa ao alternar o tema */
+body.dark-mode .promo-ticker {
+  background:#7a2d32 !important;
+  border-color:#7a2d32 !important;
+}
+body.dark-mode .promo-ticker .ticker-flex,
+body.dark-mode .promo-ticker .ticker-flex > span,
+body.dark-mode .promo-ticker .ticker-flex > span .ticker-text {
+  background:transparent !important;
+}
+body.dark-mode .promo-ticker .ticker-flex > span,
+body.dark-mode .promo-ticker .ticker-flex > span .ticker-text {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+body.dark-mode .promo-ticker .ticker-flex > span i {
+  color:#ff626c !important;
+  -webkit-text-fill-color:#ff626c !important;
+}
+
+/* Formulário: contraste legível em ambos os temas */
+body:not(.dark-mode) .quote-form-container label {
+  color:#344151 !important;
+  -webkit-text-fill-color:#344151 !important;
+}
+body:not(.dark-mode) .quote-form-container input::placeholder,
+body:not(.dark-mode) .quote-form-container textarea::placeholder {
+  color:#667085 !important;
+  -webkit-text-fill-color:#667085 !important;
+  opacity:1 !important;
+}
+body.dark-mode .quote-form-container {
+  background:#20252d !important;
+  border-color:#48515e !important;
+  color:#e8edf3 !important;
+}
+body.dark-mode .quote-form-container label {
+  color:#d6dde7 !important;
+  -webkit-text-fill-color:#d6dde7 !important;
+}
+body.dark-mode .quote-form-container .form-header-title {
+  color:#f4f6f9 !important;
+  -webkit-text-fill-color:#f4f6f9 !important;
+}
+body.dark-mode .quote-form-container input::placeholder,
+body.dark-mode .quote-form-container textarea::placeholder {
+  color:#9aa5b1 !important;
+  -webkit-text-fill-color:#9aa5b1 !important;
+  opacity:1 !important;
+}
+
+/* Logo oficial enviada pelo cliente */
+.matrix-logo-image {
+  display:block;
+  width:220px;
+  height:60px;
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:760px) {
+  .matrix-logo-image {
+    width:165px;
+    height:46px;
+  }
 }
