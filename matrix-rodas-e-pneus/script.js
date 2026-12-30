@@ -3,7 +3,7 @@
  * Estilo: Dark Mode Vermelho & Preto (Inspirado no Grupo Brasileiro)
  */
 
-// Banco de Dados com Fotos 100% Relacionadas a Cada Serviço Específico
+// Catálogo local dos serviços. Cada chave alimenta o modal e o link do WhatsApp.
 const serviceCatalog = {
   suspensao: {
     title: "Suspensão Automotiva Completa",
@@ -32,17 +32,17 @@ const serviceCatalog = {
     whatsappText: "Olá! Vi os detalhes de FREIOS no site da Matrix e gostaria de um orçamento para o meu veículo."
   },
   alinhamento: {
-    title: "Alinhamento 3D Computadorizado a Laser",
-    badge: "Geometria a Laser",
+    title: "Alinhamento Manual Óptico",
+    badge: "Ajuste Manual Óptico",
     image: "assets/alinhamento.jpg",
-    desc: "Com tecnologia 3D e câmeras digitais de alta precisão nos 4 eixos, calibramos a geometria veicular rigorosamente de acordo com os dados de fábrica da montadora. O carro para de puxar e os pneus duram muito mais.",
+    desc: "Realizamos o alinhamento manual com auxílio óptico, ajustando a geometria veicular conforme os dados da montadora. O carro para de puxar e os pneus duram mais.",
     includes: [
-      "Medição milimétrica computadorizada dos ângulos de convergência e divergência",
-      "Aferição e correção de cáster e cambagem em rampa calibrada",
-      "Centralização eletrônica do volante para direção reta e suave",
+      "Verificação manual dos ângulos de convergência e divergência",
+      "Aferição e correção manual de cáster e cambagem",
+      "Centralização manual do volante com auxílio óptico",
       "Economia real de combustível e prevenção contra desgaste precoce de pneus"
     ],
-    whatsappText: "Olá! Vi o serviço de ALINHAMENTO 3D no site da Matrix e gostaria de agendar para meu carro."
+    whatsappText: "Olá! Vi o serviço de ALINHAMENTO MANUAL ÓPTICO no site da Matrix e gostaria de agendar para meu carro."
   },
   balanceamento: {
     title: "Balanceamento Dinâmico de Rodas",
@@ -86,7 +86,7 @@ const serviceCatalog = {
   }
 };
 
-// Abrir Modal de Foto e Detalhes
+// Abre o modal: busca o serviço, atualiza os elementos e impede rolagem do body.
 function openPhotoModal(serviceKey) {
   const service = serviceCatalog[serviceKey];
   if (!service) return;
@@ -119,7 +119,7 @@ function openPhotoModal(serviceKey) {
   document.body.style.overflow = 'hidden';
 }
 
-// Fechar Modal de Foto
+// Fecha o modal e devolve a rolagem normal ao body.
 function closePhotoModal() {
   const modal = document.getElementById('photoModal');
   if (modal) {
@@ -129,12 +129,29 @@ function closePhotoModal() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Inicialização geral: eventos só são ligados depois que o HTML existe.
   // Fechar ao clicar fora do modal
   const modal = document.getElementById('photoModal');
   if (modal) {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         closePhotoModal();
+      }
+
+      document.querySelectorAll('[data-service]').forEach(element => {
+        element.addEventListener('click', (e) => {
+          if (element.tagName === 'A') e.preventDefault();
+          openPhotoModal(element.dataset.service);
+        });
+      });
+
+      document.querySelectorAll('.btn-card-whatsapp').forEach(link => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+
+      const modalCloseButton = document.getElementById('modalCloseButton');
+      if (modalCloseButton) {
+        modalCloseButton.addEventListener('click', closePhotoModal);
       }
     });
   }
@@ -146,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Menu Mobile
+  // Menu mobile: abre/fecha o nav e troca o ícone hambúrguer/X.
   const mobileToggle = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -176,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Header Box-Shadow ao rolar
+  // Header ao rolar: adiciona sombra e reduz padding após 40px.
   const header = document.getElementById('header');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
@@ -188,26 +205,81 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Formulário de Orçamento para o WhatsApp
+  // Formulário: valida campos, monta texto, codifica URL e abre WhatsApp.
   const quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const carModel = document.getElementById('carModel').value.trim();
-      const serviceSelect = document.getElementById('serviceSelect').value;
-      const fuelType = document.getElementById('fuelType').value;
-      const urgency = document.getElementById('urgency').value;
-      const additionalNotes = document.getElementById('additionalNotes').value.trim();
+      const carModelInput = document.getElementById('carModel');
+      const serviceSelect = document.getElementById('serviceSelect');
+      const fuelType = document.getElementById('fuelType');
+      const urgency = document.getElementById('urgency');
+      const additionalNotesInput = document.getElementById('additionalNotes');
+      const carModel = carModelInput.value.trim().replace(/\s+/g, ' ');
+      const additionalNotes = additionalNotesInput.value.trim().replace(/\s+/g, ' ');
+      const allowedServices = new Set([
+        'Suspensão Automotiva (Amortecedores/Buchas)',
+        'Sistema de Freios (Discos/Pastilhas)',
+        'Alinhamento Manual Óptico',
+        'Balanceamento de Rodas',
+        'Motor Flex & Gasolina (Revisão/Injeção/Correia)',
+        'Reforma & Diamantação de Rodas',
+        'Pneus Novos e Troca de Óleo',
+        'Revisão Geral Preventiva'
+      ]);
+      const allowedFuelTypes = new Set([
+        'Motor Flex (Álcool/Gasolina)',
+        'Motor a Gasolina',
+        'Motor Diesel',
+        'Rodas / Pneus'
+      ]);
+      const allowedUrgencies = new Set([
+        'Preciso urgente (Hoje/Amanhã)',
+        'Esta semana',
+        'Pesquisando valores'
+      ]);
+      const showError = (element, message) => {
+        element.setCustomValidity(message);
+        element.reportValidity();
+        element.addEventListener(element.tagName === 'SELECT' ? 'change' : 'input', () => {
+          element.setCustomValidity('');
+        }, { once: true });
+      };
+
+      if (!quoteForm.checkValidity()) {
+        quoteForm.reportValidity();
+        return;
+      }
+      if (carModel.length < 2 || carModel.length > 80 || /[<>]/.test(carModel) || /[\u0000-\u001F\u007F]/.test(carModel)) {
+        showError(carModelInput, 'Informe um veículo válido com 2 a 80 caracteres, sem < ou >.');
+        return;
+      }
+      if (!allowedServices.has(serviceSelect.value)) {
+        showError(serviceSelect, 'Selecione um procedimento válido.');
+        return;
+      }
+      if (!allowedFuelTypes.has(fuelType.value)) {
+        showError(fuelType, 'Selecione uma motorização válida.');
+        return;
+      }
+      if (!allowedUrgencies.has(urgency.value)) {
+        showError(urgency, 'Selecione um prazo válido.');
+        return;
+      }
+      if (additionalNotes.length > 500 || /[<>]/.test(additionalNotes) || /[\u0000-\u001F\u007F]/.test(additionalNotes)) {
+        showError(additionalNotesInput, 'Use até 500 caracteres nas observações, sem < ou >.');
+        return;
+      }
 
       const whatsappNumber = '5562992985857';
 
       let msg = `*Olá, equipe Matrix Rodas e Pneus!*\n`;
       msg += `Gostaria de solicitar um orçamento pelo site:\n\n`;
       msg += `*Veículo:* ${carModel}\n`;
-      msg += `*Procedimento:* ${serviceSelect}\n`;
-      msg += `*Motor/Combustível:* ${fuelType}\n`;
-      msg += `*Prazo Desejado:* ${urgency}\n`;
+      msg += `*Procedimento:* ${serviceSelect.value}\n`;
+      msg += `*Motor/Combustível:* ${fuelType.value}\n`;
+      msg += `*Prazo Desejado:* ${urgency.value}\n`;
 
       if (additionalNotes) {
         msg += `*Observações:* ${additionalNotes}\n`;
@@ -222,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Alternância entre modo claro e escuro, com preferência salva neste navegador.
+// Tema: lê preferência salva, aplica body.dark-mode e salva nova escolha.
 document.addEventListener('DOMContentLoaded', () => {
   const themeButton = document.getElementById('theme-toggle');
   if (!themeButton) return;
