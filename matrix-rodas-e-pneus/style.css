@@ -3391,3 +3391,15 @@ body.dark-mode .quote-form-container textarea::placeholder {
     width:240px;
   }
 }
+
+@media(max-width:600px) {
+  .hero-section .hero-heading {
+    max-width:100% !important;
+    font-size:clamp(2.05rem,9.2vw,2.7rem) !important;
+    line-height:1.02 !important;
+    letter-spacing:-.045em !important;
+    white-space:normal !important;
+    word-break:normal !important;
+    overflow-wrap:normal !important;
+  }
+}
