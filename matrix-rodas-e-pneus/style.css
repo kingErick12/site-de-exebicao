@@ -1290,6 +1290,23 @@ select option {
   gap: 10px;
 }
 
+.creator-credit-block {
+  text-align: right;
+}
+
+.creator-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #e6a3a7;
+  font-weight: 700;
+}
+
+.creator-instagram:hover {
+  color: #fff;
+}
+
 /* ----------------- Modal Lightbox de Foto do Serviço ----------------- */
 /* Modal: foto, título, descrição, lista e botão WhatsApp. */
 .photo-modal-backdrop {
@@ -1570,6 +1587,10 @@ select option {
 
   .sub-bar-flex {
     flex-direction: column;
+    text-align: center;
+  }
+
+  .creator-credit-block {
     text-align: center;
   }
 
