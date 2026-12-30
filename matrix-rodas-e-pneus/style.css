@@ -3355,3 +3355,18 @@ body.dark-mode .quote-form-container textarea::placeholder {
     height:46px;
   }
 }
+
+.footer-matrix-logo {
+  display:block;
+  width:300px;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  margin-bottom:22px;
+}
+@media(max-width:760px) {
+  .footer-matrix-logo {
+    width:240px;
+  }
+}
